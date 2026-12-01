@@ -5,8 +5,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q BitChordiOS.zip
-      - run: brew install xcodegen
+      - - run: ls -la
+      - run: unzip -q "$(ls *.zip | head -1)"
       - working-directory: BitChordiOS
         run: xcodegen generate
       - working-directory: BitChordiOS
